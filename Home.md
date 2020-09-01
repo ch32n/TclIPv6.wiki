@@ -5,7 +5,7 @@
 
 [**ipv6::suppress** _IpAddr_](#tag_suppress)
 
-[**ipv6::compress** _IpAddr_](#tag_compress)
+[**ipv6::contract** _IpAddr_](#tag_contract)
 
 [**ipv6::mask** _IpAddr_](#tag_mask)
 
@@ -70,12 +70,12 @@ ipv6::suppress 2001:0001:0002:0000:0000:0000:0000:000A/128
 ```
 <br><br>
 
-<a name="tag_compress"></a>**ipv6::compress** _IpAddr_
+<a name="tag_contract"></a>**ipv6::contract** _IpAddr_
 
-Suppress leading zeros and replace contiguous zero quartets with double colon.
+Returns compact form of ipv6 address.
 
 ```
-ipv6::compress 2002:0000:0000:0001:0000:0000:0000:0002
+ipv6::contract 2002:0000:0000:0001:0000:0000:0000:0002
 % 2002:0:0:1::2
 ```
 <br><br>
@@ -184,15 +184,31 @@ ipv6::subtract {2002:2000::/30 2003:2000::/30} {2002:2000::/32 2002:2001::/32 20
 ```
 <br><br>
 
-<a name="tag_expandSubnet"></a>**ipv6::expandSubnet** _IPPrefix NewMask ?Offset?_
+<a name="tag_expandSubnet"></a>**ipv6::expandSubnet** _IPPrefix NewMask ?**-offset** count? ?**-lastNet** IPPrefix? ?**-skip** count?_
 
-Calculate new ipv6 subnets by providing ipv6 prefix, desired new prefix length and offset. The default value for Offset is 0, which means that all subnets will be returned for given prefix length.
+Calculate subnets by providing IPv6 prefix and desired prefix length.
+optional arguments:
+  * -offset<br/>
+      Number of subnets to be returned. Default 0, returns all subnets.
+  * -lastNet<br/>
+      Calculates new subnets after given ipv6 network. Default IPPrefix.
+  * -skip<br/>
+      Start calculating subnets after given offset. Default 0.
 
 ```
-ipv6::expandSubnet 2001:2:a::/48 64 2
-% 2001:2:A::/64 2001:2:A:1::/64
-ipv6::expandSubnet 2001::/30 32
-% 2001::/32 2001:1::/32 2001:2::/32 2001:3::/32
+ipv6::expandSubnet 2001:2::/62 64
+% 2001:2::/64 2001:2:0:1::/64 2001:2:0:2::/64 2001:2:0:3::/64
+ipv6::expandSubnet 2001:2::/62 64 -lastNet 2001:2:0:1::/64
+% 2001:2:0:2::/64 2001:2:0:3::/64
+ipv6::expandSubnet 2001:2::/62 64 -skip 2
+% 2001:2:0:2::/64 2001:2:0:3::/64
+ipv6::expandSubnet 2001:2::/56 64 -offset 4
+% 2001:2::/64 2001:2:0:1::/64 2001:2:0:2::/64 2001:2:0:3::/64
+ipv6::expandSubnet 2001:2::/56 64 -offset 4 -lastNet 2001:2:0:3::/64
+% 2001:2:0:4::/64 2001:2:0:5::/64 2001:2:0:6::/64 2001:2:0:7::/64
+ipv6::expandSubnet 2001:2::/56 64 -offset 4 -lastNet 2001:2:0:3::/64 -skip 4
+% 2001:2:0:8::/64 2001:2:0:9::/64 2001:2:0:A::/64 2001:2:0:B::/64
+
 ```
 <br><br>
 

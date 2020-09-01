@@ -38,7 +38,7 @@ This package provides a set of commands to help in parsing, comparing and manipu
 
 <a name="tag_isIpv6"></a>**ipv6::isIpv6** _IpAddr_
 
-Checks if given string is IPv6 address. Returns boolean value 1 for True 0 for False.
+Checks if given string is IPv6 address. Returns boolean value.
 
 ```
 ipv6::isIpv6 ::1/127
@@ -50,7 +50,7 @@ ipv6::isIpv6 2002::1g
 
 <a name="tag_normalize"></a>**ipv6::normalize** _IpAddr_
 
-Convert an IPv6 address into a fully expanded format.
+Convert an IPv6 address into a fully expanded form.
 
 ```
 ipv6::normalize ::
@@ -72,7 +72,7 @@ ipv6::suppress 2001:0001:0002:0000:0000:0000:0000:000A/128
 
 <a name="tag_compress"></a>**ipv6::compress** _IpAddr_
 
-Suppress leading zeros and replace contiguous zero nibbles with double colon.
+Suppress leading zeros and replace contiguous zero quartets with double colon.
 
 ```
 ipv6::compress 2002:0000:0000:0001:0000:0000:0000:0002
@@ -94,7 +94,7 @@ ipv6::mask 2002:0:0:1::2/64
 
 <a name="tag_equal"></a>**ipv6::equal** _IpAddr1 IpAddr2_
 
-Compares to ipv6 addresses to each other. Returns boolean value.
+Compare ipv6 addresses with each other. Returns boolean value.
 
 ```
 ipv6::equal 2001::1/64 2001::2/64
@@ -118,7 +118,7 @@ ipv6::prefix 2002:1234:5678:1234:abcd:effe:dcba:abcd/32
 
 <a name="tag_nextIP"></a>**ipv6::nextIP** _IpAddr ?Offset?_
 
-Calculate new ipv6 address by adding offset to the provided ipv6 address.
+Calculate new ipv6 address by adding offset.
 
 ```
 ipv6::nextIP ::1
@@ -130,7 +130,7 @@ ipv6::nextIP 2002:abcd::6 4
 
 <a name="tag_nextNet"></a>**ipv6::nextNet** _IPPrefix ?Offset?_
 
-Calcuale new IPv6 network by adding offset to the provided ipv6 prefix.
+Calcuale new IPv6 network by adding offset.
 
 ```
 ipv6::nextNet 2001:1:2:3::a/64
@@ -142,7 +142,7 @@ ipv6::nextNet 2001:1:2:3::a/64 4
 
 <a name="tag_isOverlap"></a>**ipv6::isOverlap** _IPPrefix1 IPPrefix2_
 
-Checks if seconds prefix is overlapping with the first one. Returns boolean value.
+Check if seconds prefix is overlapping with the first one. Returns boolean value.
 
 ```
 ipv6::isOverlap 2001:1234::/32 2001:1234:5678::/64
@@ -186,7 +186,7 @@ ipv6::subtract {2002:2000::/30 2003:2000::/30} {2002:2000::/32 2002:2001::/32 20
 
 <a name="tag_expandSubnet"></a>**ipv6::expandSubnet** _IPPrefix NewMask ?Offset?_
 
-Calculate new ipv6 subnets by providing ipv6 prefix, desired new prefix length and offset. The default value for Offset is 0, which means that all subnets will be returned for given desired prefix length.
+Calculate new ipv6 subnets by providing ipv6 prefix, desired new prefix length and offset. The default value for Offset is 0, which means that all subnets will be returned for given prefix length.
 
 ```
 ipv6::expandSubnet 2001:2:a::/48 64 2

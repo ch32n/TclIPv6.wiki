@@ -25,7 +25,7 @@
 
 [**ipv6::subtract** _PosPrefixList NegPrefixList_](#tag_subtract)
 
-[**ipv6::expandSubnet** _IPPrefix NewMask ?Offset?_](#tag_expandSubnet)
+[**ipv6::expandSubnet** _IPPrefix NewMask ?**-offset** count? ?**-lastNet** IPPrefix? ?**-skip** count?_](#tag_expandSubnet)
 
 [**ipv6::ipv6ToEthMulticast** _IpAddrList_](#tag_ipv6ToEthMulticast)
 <br><br>
